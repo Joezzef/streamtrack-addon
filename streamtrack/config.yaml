@@ -1,0 +1,29 @@
+name: StreamTrack
+version: "0.1.1"
+slug: streamtrack
+description: Films et séries sur tes plateformes, et les sorties de tes séries.
+arch:
+  - aarch64
+startup: application
+boot: auto
+init: false
+# la base est copiée telle quelle : l'add-on est arrêté pendant la sauvegarde (une minute, la nuit)
+backup: cold
+# temps laissé à PostgreSQL pour s'arrêter proprement
+timeout: 30
+# relance automatique si l'application ne répond plus (plantage, migration ratée…)
+watchdog: http://[HOST]:[PORT:3000]/api/health
+ports:
+  3000/tcp: null
+ports_description:
+  3000/tcp: Accès direct depuis le réseau local (désactivé ; le tunnel passe par le réseau interne)
+# les options facultatives n'ont pas de valeur par défaut : une chaîne vide serait refusée
+options:
+  public_url: ''
+  reset_password: false
+schema:
+  public_url: url
+  account_email: email?
+  reset_password: bool
+  tmdb_api_key: password?
+image: ghcr.io/joezzef/streamtrack-addon-{arch}

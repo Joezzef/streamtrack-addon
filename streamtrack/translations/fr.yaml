@@ -1,0 +1,15 @@
+configuration:
+  public_url:
+    name: Adresse publique
+    description: L'adresse HTTPS donnée par le tunnel Cloudflare, par exemple https://streamtrack.mondomaine.fr
+  account_email:
+    name: Compte
+    description: Ton adresse e-mail. Le compte est créé au démarrage ; son mot de passe provisoire s'affiche une fois dans le journal.
+  reset_password:
+    name: Nouveau mot de passe
+    description: Mot de passe oublié ? Coche, redémarre, lis le nouveau mot de passe dans le journal, puis décoche.
+  tmdb_api_key:
+    name: Clé TMDB
+    description: Le jeton d'accès en lecture (ou la clé d'API) de ton compte TMDB, pour usage personnel.
+network:
+  3000/tcp: Accès direct depuis le réseau local (désactivé ; le tunnel passe par le réseau interne)

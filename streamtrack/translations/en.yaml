@@ -1,0 +1,15 @@
+configuration:
+  public_url:
+    name: Public URL
+    description: The HTTPS address served by the Cloudflare tunnel, e.g. https://streamtrack.example.com
+  account_email:
+    name: Account
+    description: Your email address. The account is created at startup; its temporary password is shown once in the log.
+  reset_password:
+    name: New password
+    description: Forgot your password? Tick, restart, read the new password in the log, then untick.
+  tmdb_api_key:
+    name: TMDB key
+    description: The API read access token (or API key) of your TMDB account, for personal use.
+network:
+  3000/tcp: Direct access from the local network (disabled; the tunnel uses the internal network)
